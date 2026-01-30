@@ -10,12 +10,12 @@ if( !class_exists('acffp_acf_field_focuspoint') ) :
 
 class acffp_acf_field_focuspoint extends acf_field {
 
-    public string $name;
-    public string $label;
-    public string $category;
-    public array $defaults;
-    public array $l10n;
-    public array $settings;
+    public $name;
+    public $label;
+    public $category;
+    public $defaults;
+    public $l10n;
+    public $settings;
 	
 	/**
 	*  __construct
