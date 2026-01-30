@@ -1,10 +1,10 @@
 <?php
 
-/*
+/**
 Plugin Name: ACF: FocusPoint
 Plugin URI: https://github.com/ooksanen/acf-focuspoint/
 Description: Adds a new "FocusPoint" field type to Advanced Custom Fields allowing users to select a focal point on images.
-Version: 1.2.1
+Version: 1.2.2
 Author: Oskari Oksanen
 Author URI: https://oskarioksanen.fi
 License: GPLv2 or later
@@ -24,16 +24,14 @@ class acffp_acf_plugin_focuspoint {
 	public static array $settings;
 	
 	
-	/*
+	/**
 	*  __construct
 	*
 	*  This function will setup the class functionality
 	*
-	*  @type	function
 	*  @date	17/02/2016
 	*  @since	1.0.0
 	*
-	*  @param	void
 	*  @return	void
 	*/
 	
@@ -53,12 +51,11 @@ class acffp_acf_plugin_focuspoint {
 	}
 	
 	
-	/*
+	/**
 	*  include_field
 	*
 	*  This function will include the field type class
 	*
-	*  @type	function
 	*  @date	17/02/2016
 	*  @since	1.0.0
 	*

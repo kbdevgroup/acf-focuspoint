@@ -9,19 +9,23 @@ if( !class_exists('acffp_acf_field_focuspoint') ) :
 
 
 class acffp_acf_field_focuspoint extends acf_field {
+
+    private string $name;
+    private string $label;
+    private string $category;
+    private array $defaults;
+    private array $l10n;
+    private array $settings;
 	
-	
-	/*
+	/**
 	*  __construct
 	*
 	*  This function will setup the field type data
 	*
-	*  @type	function
 	*  @date	5/03/2014
 	*  @since	5.0.0
 	*
-	*  @param	n/a
-	*  @return	n/a
+	*  @return	void
 	*/
 	
 	function __construct() {
@@ -214,23 +218,19 @@ class acffp_acf_field_focuspoint extends acf_field {
 		));
 
 	}
-	
-	
-	
-	/*
-	*  render_field()
-	*
-	*  Create the HTML interface for your field
-	*
-	*  @param	$field (array) the $field being rendered
-	*
-	*  @type	action
-	*  @since	3.6
-	*  @date	23/01/13
-	*
-	*  @param	$field (array) the $field being edited
-	*  @return	n/a
-	*/
+
+
+    /**
+     *  render_field()
+     *
+     *  Create the HTML interface for your field
+     *
+     * @param    $field (array) the $field being edited
+     * @return    void
+     * @since    3.6
+     * @date    23/01/13
+     *
+     */
 	
 	function render_field( $field ) {
 
@@ -290,18 +290,16 @@ class acffp_acf_field_focuspoint extends acf_field {
 	}
 	
 		
-	/*
+	/**
 	*  input_admin_enqueue_scripts()
 	*
 	*  This action is called in the admin_enqueue_scripts action on the edit screen where your field is created.
 	*  Use this action to add CSS + JavaScript to assist your render_field() action.
 	*
-	*  @type	action (admin_enqueue_scripts)
 	*  @since	3.6
 	*  @date	23/01/13
 	*
-	*  @param	n/a
-	*  @return	n/a
+	*  @return	void
 	*/
 	function input_admin_enqueue_scripts() {
 		
@@ -321,181 +319,28 @@ class acffp_acf_field_focuspoint extends acf_field {
 		wp_enqueue_style('acffp');
 		
 	}
-	
-	
-	
-	
-	/*
-	*  input_admin_head()
-	*
-	*  This action is called in the admin_head action on the edit screen where your field is created.
-	*  Use this action to add CSS and JavaScript to assist your render_field() action.
-	*
-	*  @type	action (admin_head)
-	*  @since	3.6
-	*  @date	23/01/13
-	*
-	*  @param	n/a
-	*  @return	n/a
-	*/
-
-	/*
-		
-	function input_admin_head() {
-	
-		
-		
-	}
-	
-	*/
-	
-	
-	/*
-   	*  input_form_data()
-   	*
-   	*  This function is called once on the 'input' page between the head and footer
-   	*  There are 2 situations where ACF did not load during the 'acf/input_admin_enqueue_scripts' and 
-   	*  'acf/input_admin_head' actions because ACF did not know it was going to be used. These situations are
-   	*  seen on comments / user edit forms on the front end. This function will always be called, and includes
-   	*  $args that related to the current screen such as $args['post_id']
-   	*
-   	*  @type	function
-   	*  @date	6/03/2014
-   	*  @since	5.0.0
-   	*
-   	*  @param	$args (array)
-   	*  @return	n/a
-   	*/
-   	
-   	/*
-   	
-   	function input_form_data( $args ) {
-	   	
-		
-	
-   	}
-   	
-   	*/
-	
-	
-	/*
-	*  input_admin_footer()
-	*
-	*  This action is called in the admin_footer action on the edit screen where your field is created.
-	*  Use this action to add CSS and JavaScript to assist your render_field() action.
-	*
-	*  @type	action (admin_footer)
-	*  @since	3.6
-	*  @date	23/01/13
-	*
-	*  @param	n/a
-	*  @return	n/a
-	*/
-
-	/*
-		
-	function input_admin_footer() {
-	
-		
-		
-	}
-	
-	*/
-	
-	
-	/*
-	*  field_group_admin_enqueue_scripts()
-	*
-	*  This action is called in the admin_enqueue_scripts action on the edit screen where your field is edited.
-	*  Use this action to add CSS + JavaScript to assist your render_field_options() action.
-	*
-	*  @type	action (admin_enqueue_scripts)
-	*  @since	3.6
-	*  @date	23/01/13
-	*
-	*  @param	n/a
-	*  @return	n/a
-	*/
-
-	/*
-	
-	function field_group_admin_enqueue_scripts() {
-		
-	}
-	
-	*/
-
-	
-	/*
-	*  field_group_admin_head()
-	*
-	*  This action is called in the admin_head action on the edit screen where your field is edited.
-	*  Use this action to add CSS and JavaScript to assist your render_field_options() action.
-	*
-	*  @type	action (admin_head)
-	*  @since	3.6
-	*  @date	23/01/13
-	*
-	*  @param	n/a
-	*  @return	n/a
-	*/
-
-	/*
-	
-	function field_group_admin_head() {
-	
-	}
-	
-	*/
 
 
-	/*
-	*  load_value()
-	*
-	*  This filter is applied to the $value after it is loaded from the db
-	*
-	*  @type	filter
-	*  @since	3.6
-	*  @date	23/01/13
-	*
-	*  @param	$value (mixed) the value found in the database
-	*  @param	$post_id (mixed) the $post_id from which the value was loaded
-	*  @param	$field (array) the field array holding all the field options
-	*  @return	$value
-	*/
-	
-	/*
-	
-	function load_value( $value, $post_id, $field ) {
-		
-		return $value;
-		
-	}
-	
-	*/
-	
-	
-	/*
-	*  update_value()
-	*
-	*  This filter is applied to the $value before it is saved in the db
-	*
-	*  @type	filter
-	*  @since	3.6
-	*  @date	23/01/13
-	*
-	*  @param	$value (mixed) the value found in the database
-	*  @param	$post_id (mixed) the $post_id from which the value was loaded
-	*  @param	$field (array) the field array holding all the field options
-	*  @return	$value
-	*/
+    /**
+     *  update_value()
+     *
+     *  This filter is applied to the $value before it is saved in the db
+     *
+     * @param    $value (mixed) the value found in the database
+     * @param    $post_id (mixed) the $post_id from which the value was loaded
+     * @param    $field (array) the field array holding all the field options
+     * @return false|mixed $value
+     * @since    3.6
+     * @date    23/01/13
+     *
+     */
 	
 	function update_value( $value, $post_id, $field ) {
 		
 		if( empty( $value['id'] ) ){
 			return false;
 		}
-		if( ( !isset( $value['left'] ) || $value['left'] === '' ) && ( !isset( $value['top'] ) || $value['top'] === '' ) ){
+		if( ( !isset( $value['left'] ) || '' === $value['left']) && ( !isset( $value['top'] ) || '' === $value['top']) ){
 			$value['left'] = 50;
 			$value['top'] = 50;
 		}
