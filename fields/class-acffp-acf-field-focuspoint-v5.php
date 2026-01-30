@@ -273,8 +273,8 @@ class acffp_acf_field_focuspoint extends acf_field {
 			<?php endforeach ?>
 
 			<div class="focuspoint-image <?php echo $id && wp_attachment_is_image( $id ) ? 'has-image' : 'no-image' ?>">
-				<img data-name="acf-focuspoint-img" src="<?php echo $url; ?>">
-				<img class="focal-point-picker" src="<?php echo $this->settings['url']; ?>assets/images/focal-point-picker.svg" style="top: <?php echo $data['top']; ?>%; left: <?php echo $data['left']; ?>%;">
+				<img data-name="acf-focuspoint-img" src="<?php echo $url; ?>" alt="">
+				<img class="focal-point-picker" src="<?php echo $this->settings['url']; ?>assets/images/focal-point-picker.svg" style="top: <?php echo $data['top']; ?>%; left: <?php echo $data['left']; ?>%;" alt="">
 				<div class="focuspoint-selection-layer"></div>
 				<a class="acf-button-delete acf-icon -cancel acf-icon-cancel dark" data-name="remove"></a>
 			</div>
